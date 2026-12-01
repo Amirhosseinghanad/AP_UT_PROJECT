@@ -2,6 +2,7 @@ package app;
 
 import config.gameConfig;
 import model.paddle;
+import model.ball;
 import view.GameView;
 
 import javax.swing.JFrame;
@@ -17,29 +18,32 @@ public class APP {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             paddle paddle = new paddle();
-            GameView canvas = new GameView(paddle);
+            ball ball = new ball();
+            GameView gameBorde = new GameView(paddle);
+            gameBorde.setBall(ball);
 
-            JFrame frame = new JFrame("Breakout - Phase 01");
+            JFrame frame = new JFrame("UT-PROJECT");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setResizable(false);
-            frame.add(canvas);
+            frame.add(gameBorde);
             frame.pack();
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
 
-            canvas.setFocusable(true);
-            canvas.requestFocusInWindow();
-            canvas.addKeyListener(new KeyAdapter() {
-                @Override
+            gameBorde.setFocusable(true);
+            gameBorde.requestFocusInWindow();
+            gameBorde.addKeyListener(new KeyAdapter() {
+
                 public void keyPressed(KeyEvent e) {
                     if (e.getKeyCode() == KeyEvent.VK_LEFT) {
                         arrowLeft = true;
                     } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
                         arrowRight = true;
+                    }else if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                        ball.launch();
                     }
                 }
 
-                @Override
                 public void keyReleased(KeyEvent e) {
                     if (e.getKeyCode() == KeyEvent.VK_LEFT) {
                         arrowLeft = false;
@@ -56,7 +60,8 @@ public class APP {
                 if (arrowRight) {
                     paddle.moveRight();
                 }
-                canvas.repaint();
+                ball.update(paddle);
+                gameBorde.repaint();
             });
             timer.start();
         });
