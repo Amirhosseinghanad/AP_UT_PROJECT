@@ -2,14 +2,14 @@ package model;
 
 import config.gameConfig;
 
-public class paddle {
+public class pad {
     private double x;
     private final int y;
     private final int width;
     private final int height;
     private final double speed;
 
-    public paddle() {
+    public pad() {
         this.width = gameConfig.PADDLE_WIDTH;
         this.height = gameConfig.PADDLE_HEIGHT;
         this.y = gameConfig.PADDLE_Y;
@@ -18,14 +18,24 @@ public class paddle {
     }
 
     public void resetPosition() {
-        this.x = (gameConfig.WIDTH - this.width) / 2.0;
+        this.x = (gameConfig.WIDTH - this.width) / 2;
     }
 
     public void moveLeft() {
-        this.x = Math.max(gameConfig.PADDLE_MIN_X, this.x - this.speed);
+        double nextX = this.x - this.speed;
+        if (nextX < gameConfig.PADDLE_MIN_X) {
+            this.x = gameConfig.PADDLE_MIN_X;
+        } else {
+            this.x = nextX;
+        }
     }
     public void moveRight() {
-        this.x = Math.min(gameConfig.PADDLE_MAX_X, this.x + this.speed);
+        double nextX = this.x + this.speed;
+        if (nextX > gameConfig.PADDLE_MAX_X) {
+            this.x = gameConfig.PADDLE_MAX_X;
+        } else {
+            this.x = nextX;
+        }
     }
 
     public double getX() {
@@ -41,7 +51,7 @@ public class paddle {
         return height;
     }
     public double getCenterX() {
-        return x + width / 2.0;
+        return x + width / 2;
     }
 
 }
