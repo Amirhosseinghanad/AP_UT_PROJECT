@@ -36,6 +36,12 @@ public class GameView extends JPanel {
         this.state = state;
     }
 
+    private String storageMode = "MEMORY";
+
+    public void setStorageMode(String storageMode) {
+        this.storageMode = storageMode;
+    }
+
     public void setPaddle(pad PAD) {
         this.PAD = PAD;
     }
@@ -47,7 +53,6 @@ public class GameView extends JPanel {
     }
 
 
-    @Override
     protected void paintComponent(Graphics paddleView) {
         super.paintComponent(paddleView);
         // ساخت آجر های بازی

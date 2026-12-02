@@ -5,6 +5,7 @@ import model.Brick;
 import model.GameState;
 import model.ball;
 import model.pad;
+import storage.FileScoreStorage;
 import storage.HighScoreStorage;
 import storage.InMemoryScoreStorage;
 import view.GameView;
@@ -21,7 +22,9 @@ public class GameController extends KeyAdapter {
     private final GameView view;
     private final Timer timer;
 
-    private HighScoreStorage scoreStorage = new InMemoryScoreStorage();
+//    private HighScoreStorage scoreStorage = new InMemoryScoreStorage();
+    private HighScoreStorage scoreStorage = new FileScoreStorage();
+    private boolean dataFile = true;
     private List<Brick> bricks = new ArrayList<>();
 
     private boolean arrowLeft = false;
@@ -49,6 +52,10 @@ public class GameController extends KeyAdapter {
         view.setFocusable(true);
         view.requestFocusInWindow();
         timer.start();
+    }
+
+    private String getStorageModeLabel() {
+        return dataFile ? "FILE" : "MEMORY";
     }
 
     private List<Brick> createBricks() {
@@ -86,6 +93,7 @@ public class GameController extends KeyAdapter {
         changeDataView();
         view.repaint();
     }
+
     // بررسی وضعیت و پایان بازی
     private void updateTick() {
         if (state == GameState.READY) {
@@ -95,15 +103,14 @@ public class GameController extends KeyAdapter {
         } else if (state == GameState.RUNNING) {
             movePad();
             ball.update(pad);
-
             for (Brick brick : bricks) {
                 int scoreGet = ball.breackBrick(brick);
                 if (scoreGet > 0) {
                     score += scoreGet;
+                    scoreStorage.saveHighScore(score);
                     break;
                 }
             }
-
             if (AllBricksBroke(bricks)) {
                 scoreStorage.saveHighScore(score);
                 ball.reset(pad);
@@ -126,7 +133,6 @@ public class GameController extends KeyAdapter {
 
         view.repaint();
     }
-
     private void movePad() {
         if (arrowLeft) {
             pad.moveLeft();
@@ -163,6 +169,14 @@ public class GameController extends KeyAdapter {
             }
         } else if (code == KeyEvent.VK_R) {
             resetGame();
+        } else if (code == KeyEvent.VK_M) {
+            dataFile = !dataFile;
+            scoreStorage = dataFile ? new FileScoreStorage() : new InMemoryScoreStorage();
+            if (dataFile && score > 0) {
+                scoreStorage.saveHighScore(score);
+            }
+            changeDataView();
+            view.repaint();
         }
     }
     public void keyReleased(KeyEvent e) {
