@@ -1,2 +1,6 @@
-package storage;public class HighScoreStorage {
+package storage;
+
+public interface HighScoreStorage {
+    int loadHighScore();
+    void saveHighScore(int score);
 }

@@ -1,4 +1,9 @@
 package model;
 
-public class GameState {
+public enum GameState {
+    READY,
+    RUNNING,
+    PAUSED,
+    GAME_OVER,
+    VICTORY
 }
